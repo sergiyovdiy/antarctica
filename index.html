@@ -24,14 +24,15 @@ button{background:none;border:0;font-weight:bold;cursor:pointer;touch-action:man
 .date:hover{background:#f8fcff}
 button:focus-visible,input:focus-visible{outline:3px solid #bc5b21;outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
-section{padding:2.4cqw 5cqw 1.2cqw;min-height:13cqw}
+section{padding:clamp(18px,2cqw,24px) 5cqw 0;min-height:0}
 h2{font-size:clamp(18px,2.35cqw,29px);letter-spacing:-.02em}
 #story{font-size:clamp(16px,1.9cqw,23px);line-height:1.43;margin-top:.8cqw}
-footer{padding:1.6cqw 5cqw 2.3cqw;display:flex;align-items:center;gap:1cqw}
+#story:empty{display:none}
+footer{padding:16px 5cqw 24px;display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-wrap:wrap}
 .act{background:#e2f0f5;color:#164a61;border-radius:9px;padding:1.1cqw 1.4cqw;font-size:clamp(14px,1.65cqw,20px);min-height:46px}
 .primary{background:#0c4b67;color:#fff}
 .act:hover:not(:disabled){background:#cde6ef;color:#073c53}
-#compare{margin-left:auto}
+#compare{margin:0}
 #task{padding:2.7cqw 5cqw;font-size:clamp(14px,1.9cqw,23px);line-height:1.4}
 #task h2{margin-bottom:1cqw}
 .pair{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #c0d6df;padding:1.4cqw 0;gap:1cqw}
@@ -88,6 +89,13 @@ header{background:linear-gradient(90deg,#e2f2fffa 0%,#e2f2ffe0 55%,transparent 8
   #feedback:empty{padding:3px 0}
   #task .act{padding:6px 10px;margin:4px 4px 0 0}
 }
+@media(min-width:450px) and (max-width:760px), (min-width:450px) and (max-height:490px){
+  nav{order:1;padding-top:7px;padding-bottom:7px}
+  section{order:2;flex:0 0 auto;padding:8px 4% 0}
+  footer{order:3;display:flex;justify-content:flex-start;gap:6px;padding:10px 4% 8px;background:white}
+  footer .act{padding:5px 8px}
+  #play{min-width:8.2em}
+}
 @media(max-width:449px){
   header{height:auto;min-height:85px;padding:9px 4%;background-position:57% 55%}
   #legend{font-size:13px;gap:10px}
@@ -113,7 +121,9 @@ header{background:linear-gradient(90deg,#e2f2fffa 0%,#e2f2ffe0 55%,transparent 8
   #year{font-size:25px}
   #legend{margin-top:3px}
   .date{min-height:55px;padding-block:4px}
-  section{padding-block:6px}
+  section{padding-block:5px 0}
+  nav{padding-block:5px}
+  footer{padding-block:8px 6px}
   #story{line-height:1.25}
 }
 </style>

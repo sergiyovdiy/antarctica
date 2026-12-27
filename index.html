@@ -97,6 +97,8 @@ header{background:linear-gradient(90deg,#e2f2fffa 0%,#e2f2ffe0 55%,transparent 8
   #play{min-width:8.2em}
 }
 @media(max-width:449px){
+  section{order:2;flex:0 0 auto;padding:10px 4%}
+  nav{order:3;padding-top:7px}
   header{height:auto;min-height:85px;padding:9px 4%;background-position:57% 55%}
   #legend{font-size:13px;gap:10px}
   footer{grid-template-columns:1fr 1fr;gap:6px}
@@ -152,7 +154,7 @@ const events=[
 ["19 жовтня","Норвегія","Другий старт","Руаль Амундсен і четверо його товаришів знову вирушають до Південного полюса."],
 ["1 листопада","Велика Британія","Старт групи Скотта","Основна група на чолі з Робертом Скоттом вирушає до Південного полюса."],
 ["14 грудня","Норвегія","Амундсен на полюсі","Амундсен і четверо його товаришів першими досягають Південного полюса."],
-["17 січня","Велика Британія","Скотт на полюсі","Скотт і четверо його товаришів досягають Південного полюса через <b>34 дні</b> після норвежців."],
+["17 січня","Велика Британія","Скотт на полюсі","Скотт і четверо його товаришів досягають Південного полюса вже після норвежців."],
 ["18 січня","Велика Британія","Знайдено намет","Британці знаходять намет, який залишила група Амундсена."]
 ];
 const el=id=>document.getElementById(id), buttons=[];
@@ -207,7 +209,17 @@ el('task').onsubmit=e=>{
  +d!==21?'Від кількості днів між прибуттями відніми кількість днів між стартами.':
  'Правильно! Між стартами минуло 13 днів, між прибуттями — 34 дні. Другий проміжок на 21 день довший.';
 };
-document.addEventListener('keydown',e=>{if(el('task').hidden && ['ArrowLeft','ArrowRight'].includes(e.key)){pause();show(Math.max(0,Math.min(5,Math.max(0,current)+(e.key==='ArrowRight'?1:-1))));buttons[current].focus()}});
+document.addEventListener('keydown',e=>{
+ if(!el('task').hidden || !['ArrowLeft','ArrowRight'].includes(e.key))return;
+ e.preventDefault();
+ pause();
+ const step=e.key==='ArrowRight'?1:-1;
+ show(Math.max(0,Math.min(events.length-1,current+step)));
+ if(matchMedia('(max-width:449px)').matches){
+  buttons[current].focus({preventScroll:true});
+  if(el('story').getBoundingClientRect().bottom>innerHeight || el('heading').getBoundingClientRect().top<0)el('heading').scrollIntoView({block:'nearest'});
+ }else buttons[current].focus();
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 show(-1);
 /* Окремий режим перевірки розмірів, без змін у звичайній вставці. */

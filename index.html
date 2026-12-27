@@ -60,6 +60,62 @@ header{background:linear-gradient(90deg,#e2f2fffa 0%,#e2f2ffe0 55%,transparent 8
 .pair{flex-wrap:wrap}
 }
 @media(max-width:325px){nav{grid-template-columns:1fr}.date{min-height:64px}.act{font-size:13px}}
+/* Компактна версія для області сторінки 12 у фліпбуці. */
+@media (max-width:760px), (max-height:490px) {
+  body{background:#fff}
+  #timeline{display:flex;flex-direction:column;min-height:100dvh}
+  #timeline[hidden]{display:none}
+  header{order:0;min-height:0;height:clamp(64px,20vh,92px);padding:6px 4%;background-position:center 55%}
+  #year{font-size:clamp(27px,6.6vw,38px);line-height:1.04}
+  #legend{font-size:clamp(13px,2.65vw,16px);margin-top:5px;gap:16px}
+  footer{order:1;display:grid;grid-template-columns:1fr 1fr 1.5fr 1.8fr;gap:5px;padding:6px 2.5%;background:#eff7fa}
+  .act{font-size:clamp(13px,2.8vw,16px);padding:5px 3px;min-height:42px;border-radius:7px;line-height:1.2}
+  #compare{margin:0}
+  nav{order:2;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:0 2.5% 7px}
+  .date{padding:5px 6px;gap:4px;font-size:clamp(14px,3vw,17px);min-height:clamp(61px,17vh,78px);border-radius:8px}
+  .day,.caption{line-height:1.18}
+  .day{gap:.43em}
+  .caption{font-size:clamp(13px,2.75vw,16px)}
+  section{order:3;padding:8px 4% 7px;min-height:0;flex:1}
+  h2{font-size:clamp(16px,3.4vw,21px);line-height:1.22}
+  #story{font-size:clamp(14px,3.04vw,17px);line-height:1.32;margin-top:4px}
+  #task{font-size:clamp(14px,2.95vw,16px);padding:12px 4%;line-height:1.28}
+  #task h2{margin-bottom:4px}
+  .pair{padding:8px 0;gap:8px}
+  .pair b{font-size:1em}
+  input{width:3.1em;min-height:40px;padding:5px 2px}
+  #feedback{padding:8px 0;line-height:1.3}
+  #feedback:empty{padding:3px 0}
+  #task .act{padding:6px 10px;margin:4px 4px 0 0}
+}
+@media(max-width:449px){
+  header{height:auto;min-height:85px;padding:9px 4%;background-position:57% 55%}
+  #legend{font-size:13px;gap:10px}
+  footer{grid-template-columns:1fr 1fr;gap:6px}
+  #play{grid-area:1/1}#compare{grid-area:1/2}
+  .act{font-size:14px;min-height:44px}
+  nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+  .date{font-size:15px;min-height:72px;padding:7px}
+  .caption{font-size:14px}
+  #story{font-size:15px}
+  #task{font-size:15px}
+  .pair{flex-wrap:wrap;padding:9px 0}
+}
+@media(max-width:325px){
+  header{background-position:65% 55%}
+  #legend{gap:5px;font-size:12px}
+  .date{font-size:14px;padding:6px 4px}
+  .caption{font-size:13px}
+  .act{font-size:13px}
+}
+@media(min-width:450px) and (max-height:355px){
+  header{height:58px}
+  #year{font-size:25px}
+  #legend{margin-top:3px}
+  .date{min-height:55px;padding-block:4px}
+  section{padding-block:6px}
+  #story{line-height:1.25}
+}
 </style>
 <main>
 <div id="timeline">
@@ -144,6 +200,27 @@ el('task').onsubmit=e=>{
 document.addEventListener('keydown',e=>{if(el('task').hidden && ['ArrowLeft','ArrowRight'].includes(e.key)){pause();show(Math.max(0,Math.min(5,Math.max(0,current)+(e.key==='ArrowRight'?1:-1))));buttons[current].focus()}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 show(-1);
+/* Окремий режим перевірки розмірів, без змін у звичайній вставці. */
+if(window.self===window.top && new URLSearchParams(location.search).get('preview')==='a4'){
+  const panel=document.createElement('div');
+  panel.style.cssText='display:flex;align-items:flex-start;justify-content:center;gap:24px;flex-wrap:wrap;margin:24px auto;padding:8px;background:#f1f5f8';
+  for(const [w,h] of [[475,370],[600,400],[360,480]]){
+    const item=document.createElement('div');
+    const label=document.createElement('p');
+    label.textContent=w+' × '+h+' пікселів';
+    label.style.cssText='margin-bottom:8px;font-weight:bold;font-size:15px';
+    const frame=document.createElement('iframe');
+    frame.title='Стрічка '+w+' × '+h;
+    frame.src=location.pathname;
+    frame.width=w;frame.height=h;
+    frame.style.cssText='border:1px solid #aec6d5;box-sizing:content-box;background:white;max-width:100%';
+    item.style.maxWidth='100%';
+    item.append(label,frame);
+    panel.appendChild(item);
+  }
+  document.body.style.background='#f1f5f8';
+  document.body.replaceChildren(panel);
+}
 </script>
 <!--Copyright 2024 The Montserrat.Git Project Authors (https://github.com/JulietaUla/Montserrat.git)
 
